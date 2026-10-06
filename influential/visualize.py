@@ -6,10 +6,16 @@ import numpy as np
 import igraph
 from random import seed
 from plotnine import ggplot, aes, geoms, arrow, scale_color_cmap, scale_color_cmap_d, scale_color_manual, scale_fill_gradient, scale_size_identity, scale_x_continuous, scale_y_continuous, ggtitle, labs, guides, guide_legend, facet_wrap, scale_size_continuous, themes
-from plotnine.utils import to_inches
+try:
+    from plotnine.utils import to_inches
+except ImportError:
+    def to_inches(value, units):
+        return value
+from plotnine import element_blank, element_text, element_rect, element_line
 from .ranNorm import rangeNormalize
 from .rank import rank_cal
 from functools import reduce
+from statistics import mean
 from copy import deepcopy
 
 # =============================================================================
@@ -349,9 +355,8 @@ def cent_network_vis(
         ## Add legend specifications
         legend_position = legend_position,
         legend_direction = legend_direction,
-        legend_title_align='center',
-        panel_border = themes.element_blank()
-        ) + labs(fill = legend_title)
+        panel_border = element_blank()
+        ) + labs(fill = legend_title, color = legend_title)
     
     ## Add title
     if show_plot_title:
@@ -364,25 +369,24 @@ def cent_network_vis(
         elif title_position == "right":
             title_position = 1
         
-        tmp_plot = tmp_plot +  ggtitle(plot_title) + themes.theme(plot_title = themes.element_text(hjust = title_position))
+        tmp_plot = tmp_plot +  ggtitle(plot_title) + themes.theme(plot_title = element_text(hjust = title_position))
 
     if boxed_legend:
         tmp_plot = tmp_plot + themes.theme(
             legend_position=legend_position,
             legend_direction=legend_direction,
-            legend_title_align='center',
-            legend_box_margin=5,
-            legend_background=themes.element_rect(color='black', size=0.5),
+                legend_box_margin=5,
+            legend_background=element_rect(color='black', size=0.5),
             legend_box=legend_direction
             )
         
     
     ## Add border lines
     if show_bottom_border:
-      tmp_plot = tmp_plot + themes.theme(axis_line_x = themes.element_line(color = 'black'))
+      tmp_plot = tmp_plot + themes.theme(axis_line_x = element_line(color = 'black'))
 
     if show_left_border:
-      tmp_plot = tmp_plot + themes.theme(axis_line_y = themes.element_line(color = 'black'))
+      tmp_plot = tmp_plot + themes.theme(axis_line_y = element_line(color = 'black'))
 
     return tmp_plot
 
@@ -781,7 +785,7 @@ def exir_vis(exir_results,
     temp_exir_plot += scale_fill_gradient(name = "Z-score", low = dot_color_low, high = dot_color_high)
 
     # correct size identity inside of aes
-    temp_exir_plot += scale_size_identity(guide = "legend")
+    temp_exir_plot += scale_size_identity(name = "Statistical\nsignificance", guide = "legend")
 
     # add y axis title
     temp_exir_plot += labs(y = y_axis_title)
@@ -791,7 +795,6 @@ def exir_vis(exir_results,
                           scales = "free_x",
                           nrow = nrow)
     
-    temp_exir_plot += scale_size_continuous(name = "Statistical\nsignificance", values = 'P_adj')
 
     
     # add theme elements
@@ -801,7 +804,7 @@ def exir_vis(exir_results,
         temp_exir_plot +=  themes.theme(legend_position=legend_position,
                                       legend_direction=legend_direction,
                                       legend_box_margin=5,
-                                      legend_background=themes.element_rect(color='black', size=0.5),
+                                      legend_background=element_rect(color='black', size=0.5),
                                       legend_box=legend_direction)
       
     # add title
@@ -833,13 +836,13 @@ def exir_vis(exir_results,
 
     # set title position
     if show_plot_title:
-        temp_exir_plot += themes.theme(plot_title = themes.element_text(size = title_size, hjust = title_position))
+        temp_exir_plot += themes.theme(plot_title = element_text(size = title_size, hjust = title_position))
     
     # Set the order of legends
     temp_exir_plot += guides(color = guide_legend(order = 1), size = guide_legend(order = 2))
 
     if show_y_axis_grid is False:
-        temp_exir_plot += themes.theme(panel_grid_major_y = themes.element_blank())
+        temp_exir_plot += themes.theme(panel_grid_major_y = element_blank())
     
     
     return temp_exir_plot

@@ -1,6 +1,6 @@
 from setuptools import setup, find_packages
 
-VERSION = '0.0.22'
+VERSION = '0.0.23'
 DESCRIPTION = 'Identification and Classification of the Most Influential Nodes'
 LONG_DESCRIPTION = """
 
@@ -30,7 +30,8 @@ setup(
     license='GPL-3',
     packages=find_packages(),
     url='http://pypi.python.org/pypi/influential/',
-    install_requires=["igraph", "pandas", "numpy", "statistics", "statsmodels", "scipy", "plotnine", "tqdm", "scikit-learn"],
+    install_requires=["igraph>=0.10", "pandas>=2.0,<3", "numpy>=1.24,<2.3", "statistics", "statsmodels", "scipy", "plotnine>=0.13", "tqdm", "scikit-learn"],
+    python_requires=">=3.9",
     keywords='influential',
     classifiers= [
         "Development Status :: 5 - Production/Stable",

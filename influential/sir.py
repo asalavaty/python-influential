@@ -48,6 +48,9 @@ def simulate_sir(graph, beta, gamma, no_sim = 100):
     # Get the number of vertices in the graph
     N = graph.vcount()
 
+    # Neighbour lists are retrieved once (the order of the igraph neighbours is preserved)
+    neighbor_list = [graph.neighbors(v) for v in range(N)]
+
     final_result = []
 
     for i in range(no_sim):
@@ -55,9 +58,10 @@ def simulate_sir(graph, beta, gamma, no_sim = 100):
         # Define times based on N
         times = randint(1, round(N/2))
 
-        # Initialize the vertex attributes
-        graph.vs["status"] = "S"  # All vertices are susceptible initially
-        graph.vs[randint(0, N)]["status"] = "I"  # A random vertex is infected initially
+        # Initialize the vertex states: all vertices are susceptible initially (0),
+        # and one random vertex is infected (1); recovered vertices are coded as 2
+        status = [0] * N
+        status[randint(0, N - 1)] = 1
 
         # Initialize the number of susceptible, infected, and recovered vertices
         S = [N - 1]
@@ -66,32 +70,26 @@ def simulate_sir(graph, beta, gamma, no_sim = 100):
 
         # Run the simulation for times timesteps
         for t in range(times):
-            # Get the number of infected vertices
-            num_infected = sum(1 for v in graph.vs if v["status"] == "I")
+            # Get the number of infected and recovered vertices
+            num_infected = status.count(1)
+            num_recovered = status.count(2)
 
-            # Get the number of recovered vertices
-            num_recovered = sum(1 for v in graph.vs if v["status"] == "R")
-
-            # Update the number of susceptible, infected, and recovered vertices
             S.append(N - (num_infected + num_recovered))
             I.append(num_infected)
             R.append(num_recovered)
 
             # For each infected vertex, try to infect its neighbors
-            for v in graph.vs.select(status="I"):
-                neighbors = v.neighbors()
-                for neighbor in neighbors:
-                    if neighbor["status"] == "S" and random() < beta:
-                        neighbor["status"] = "I"
+            for v in [x for x in range(N) if status[x] == 1]:
+                for neighbor in neighbor_list[v]:
+                    if status[neighbor] == 0 and random() < beta:
+                        status[neighbor] = 1
 
             # For each infected vertex, try to recover
-            for v in graph.vs.select(status="I"):
+            for v in [x for x in range(N) if status[x] == 1]:
                 if random() < gamma:
-                    v["status"] = "R"
+                    status[v] = 2
                     R[-1] += 1
 
-            tmp_result = dict(Susceptible = S, Infected = I, Recovered = R)
-
-        final_result.append(tmp_result)
+        final_result.append(dict(Susceptible = S, Infected = I, Recovered = R))
 
     return final_result

@@ -1,0 +1,402 @@
+diff -ruN pyorig/README.md pyfix/README.md
+--- pyorig/README.md	1970-01-01 00:00:00.000000000 +0000
++++ pyfix/README.md	2026-10-05 00:47:24.111994440 +0000
+@@ -0,0 +1,100 @@
++# influential <a href='https://github.com/asalavaty/python-influential'><img src='https://raw.githubusercontent.com/asalavaty/python-influential/main/influential python package logo.png' align="right" height="221" /></a>
++
++<!-- badges: start -->
++
++[![PyPI pyversions](https://img.shields.io/pypi/pyversions/influential)](https://pypi.python.org/pypi/influential)
++[![PyPI wheels](https://img.shields.io/pypi/wheel/influential.svg)](https://pypi.python.org/pypi/influential)
++[![](https://img.shields.io/badge/Integrated%20Value%20of%20Influence-IVI-blue.svg)](https://doi.org/10.1016/j.patter.2020.100052)
++[![](https://img.shields.io/badge/SIR--based%20Influence%20Ranking-SIRIR-green.svg)](https://doi.org/10.1016/j.patter.2020.100052)
++[![](https://img.shields.io/badge/Experimental%20data--based%20Integrative%20Ranking-ExIR-blue.svg)](https://www.biorxiv.org/content/10.1101/2022.10.03.510585v1.abstract)
++<!-- badges: end -->
++
++## Overview
++
++The goal of `influential` is to help identification of the most
++`influential` nodes in a network as well as the classification and
++ranking of top candidate features. This package contains functions for
++the classification and ranking of features, reconstruction of networks
++from adjacency matrices and data frames, analysis of the topology of the
++network and calculation of centrality measures as well as a novel and
++powerful `influential` node ranking. The **Experimental data-based
++Integrative Ranking (ExIR)** is a sophisticated model for classification
++and ranking of the top candidate features based on only the experimental
++data. The first integrative method, namely the **Integrated Value of
++Influence (IVI)**, that captures all topological dimensions of the
++network for the identification of network most `influential` nodes is
++also provided as a function. Also, neighborhood connectivity, H-index,
++local H-index, and collective influence (CI), all of which required
++centrality measures for the calculation of **IVI**, are for the first
++time provided in a python package. Additionally, a function is provided for
++running **SIRIR** model, which is the combination of leave-one-out cross
++validation technique and the conventional SIR model, on a network to
++unsupervisedly rank the true influence of vertices.
++
++Check out [**our paper**](https://doi.org/10.1016/j.patter.2020.100052)
++for a more complete description of the IVI formula and all of its
++underpinning methods and analyses.
++
++Also, read our [**preprint**](https://www.biorxiv.org/content/10.1101/2022.10.03.510585v1.abstract) on the ExIR model and 
++its validations.
++
++## Author
++
++The `influential` package was written by [Adrian
++Salavaty](https://asalavaty.com/)
++
++## Advisors
++
++Mirana Ramialison and Peter D. Currie
++
++## How to Install
++
++You can install the official [PyPI](http://pypi.python.org/pypi/influential/) of the
++`influential` with the following code:
++
++``` python
++pip install influential
++```
++
++Or the development version from GitHub:
++
++``` python
++pip install git+https://github.com/asalavaty/python-influential.git#egg=influential
++```
++
++**Note**: If you are using Python 3 you may need to use `pip3` instead of `pip`, as follows.
++
++``` python
++pip3 install influential
++pip3 install git+https://github.com/asalavaty/python-influential.git#egg=influential
++```
++
++## Shiny apps
++
++- [Influential Software Package web
++  portal](https://influential.erc.monash.edu/)
++
++- [IVI Shiny App](https://influential.erc.monash.edu/IVI/): A shiny app
++  for the calculation of the Integrated Value of Influence (IVI) of
++  network nodes as well as IVI-based visualization of the network.
++
++- [ExIR Shiny App](https://influential.erc.monash.edu/ExIR/): A shiny
++  app for running the Experimental-data-based Integrative Ranking (ExIR)
++  model as well as visualization of its results.
++
++
++## How to cite `influential`
++
++To cite `influential`, please cite its associated paper:
++
++- Integrated Value of Influence: An Integrative Method for the
++  Identification of the Most Influential Nodes within Networks. Adrian
++  Salavaty, Mirana Ramialison, Peter D Currie. *Patterns*. 2020.08.14
++  ([Read online](https://doi.org/10.1016/j.patter.2020.100052)).
++
++## How to contribute
++
++Please don’t hesitate to report any bugs/issues and request for
++enhancement or any other contributions. To submit a bug report or
++enhancement request, please use the [`python-influential` GitHub issues
++tracker](https://github.com/asalavaty/python-influential/issues).
+Binary files pyorig/influential/__pycache__/__init__.cpython-313.pyc and pyfix/influential/__pycache__/__init__.cpython-313.pyc differ
+Binary files pyorig/influential/__pycache__/centrality.cpython-313.pyc and pyfix/influential/__pycache__/centrality.cpython-313.pyc differ
+Binary files pyorig/influential/__pycache__/exir.cpython-313.pyc and pyfix/influential/__pycache__/exir.cpython-313.pyc differ
+Binary files pyorig/influential/__pycache__/ranNorm.cpython-313.pyc and pyfix/influential/__pycache__/ranNorm.cpython-313.pyc differ
+Binary files pyorig/influential/__pycache__/rank.cpython-313.pyc and pyfix/influential/__pycache__/rank.cpython-313.pyc differ
+Binary files pyorig/influential/__pycache__/sir.cpython-313.pyc and pyfix/influential/__pycache__/sir.cpython-313.pyc differ
+Binary files pyorig/influential/__pycache__/stats.cpython-313.pyc and pyfix/influential/__pycache__/stats.cpython-313.pyc differ
+Binary files pyorig/influential/__pycache__/visualize.cpython-313.pyc and pyfix/influential/__pycache__/visualize.cpython-313.pyc differ
+diff -ruN pyorig/influential/centrality.py pyfix/influential/centrality.py
+--- pyorig/influential/centrality.py	2026-10-05 01:00:17.432188324 +0000
++++ pyfix/influential/centrality.py	2026-10-05 00:48:05.371278616 +0000
+@@ -550,7 +550,7 @@
+     }, index= None if len(DC) > 1 else [0])
+ 
+     # Removing the nan and na values
+-    input_indices.fillna(0)
++    input_indices = input_indices.fillna(0).astype(float)
+ 
+     if verbose:
+         print("1-100 normalization of centrality measures")
+@@ -716,7 +716,7 @@
+     }, index= None if len(node_names) > 1 else [0])
+ 
+     # Remove na and nan from the DataFrame
+-    input_indices.fillna(0)
++    input_indices = input_indices.fillna(0).astype(float)
+ 
+     if verbose:
+         print("1-100 normalization of centrality measures")
+@@ -875,7 +875,7 @@
+     }, index= None if len(node_names) > 1 else [0])
+ 
+     # Remove na and nan from the DataFrame
+-    input_indices.fillna(0)
++    input_indices = input_indices.fillna(0).astype(float)
+ 
+     if verbose:
+         print("1-100 normalization of centrality measures")
+@@ -989,7 +989,7 @@
+     }, index= None if len(node_names) > 1 else [0])
+ 
+     # Remove na and nan from the DataFrame
+-    input_indices.fillna(0)
++    input_indices = input_indices.fillna(0).astype(float)
+ 
+     if verbose:
+         print("1-100 normalization of centrality measures")
+@@ -1117,7 +1117,7 @@
+         loocr_mean_spread = []
+ 
+         for h in loocr_spread:
+-            loocr_mean_spread.append(max(i['Recovered']))
++            loocr_mean_spread.append(max(h['Recovered']))
+ 
+         loocr_mean_spread = mean(loocr_mean_spread)
+ 
+diff -ruN pyorig/influential/exir.py pyfix/influential/exir.py
+--- pyorig/influential/exir.py	2026-10-05 01:00:17.648188336 +0000
++++ pyfix/influential/exir.py	2026-10-05 00:56:36.736175205 +0000
+@@ -11,6 +11,8 @@
+ from .stats import fcor
+ import igraph
+ from .centrality import ivi
++from .ranNorm import rangeNormalize
++from .rank import rank_cal
+ from statsmodels.stats.multitest import multipletests
+ 
+ # =============================================================================
+@@ -55,16 +57,16 @@
+         if dataframes[i].shape[1] == 2:
+ 
+             # Add the differential value
+-            Diff_data.insert(loc= Diff_data.shape[1], column= 'Diff_value' + str(i + 1), value=0)
++            Diff_data.insert(loc= Diff_data.shape[1], column= 'Diff_value' + str(i + 1), value=0.0)
+             Diff_data.iloc[feature_names_index, Diff_data.shape[1] - 1] = dataframes[i].iloc[:,0]
+ 
+             # Add the significance value
+-            Diff_data.insert(loc = Diff_data.shape[1], column = 'Sig_value' + str(i + 1), value = 1)
++            Diff_data.insert(loc = Diff_data.shape[1], column = 'Sig_value' + str(i + 1), value = 1.0)
+             Diff_data.iloc[feature_names_index, Diff_data.shape[1] - 1] = dataframes[i].iloc[:,1]
+ 
+         elif dataframes[i].shape[1] == 1:
+ 
+-            Diff_data.insert(loc= Diff_data.shape[1], column= 'Diff_value' + str(i + 1), value=0)
++            Diff_data.insert(loc= Diff_data.shape[1], column= 'Diff_value' + str(i + 1), value=0.0)
+             Diff_data.iloc[feature_names_index, Diff_data.shape[1] - 1] = dataframes[i].iloc[:,0]
+ 
+     return Diff_data
+@@ -317,11 +319,7 @@
+     else:
+         select_number = 100
+ 
+-    if len([i for i, x in enumerate(list(rf_diff_exptl_pvalue['p_value'] < alpha)) if x] >= 10):
+-        sig_rf_index = [i for i, x in enumerate(list(rf_diff_exptl_pvalue['p_value'] < alpha)) if x]
+-    else:
+-        sorted_indices = rf_diff_exptl_pvalue['pvalue'].argsort()
+-        sig_rf_index = sorted_indices[sorted_indices <= 10]
++    sig_rf_index = [i for i, x in enumerate(list(rf_diff_exptl_pvalue['p_value'] < alpha)) if x]
+ 
+     non_sig_rf_index = [i for i, x in enumerate(list(rf_diff_exptl_pvalue['p_value'] < alpha)) if not x]
+     if len(sig_rf_index) >= select_number:
+diff -ruN pyorig/influential/sir.py pyfix/influential/sir.py
+--- pyorig/influential/sir.py	2026-10-05 01:00:18.300182308 +0000
++++ pyfix/influential/sir.py	2026-10-05 00:48:05.371654814 +0000
+@@ -48,6 +48,9 @@
+     # Get the number of vertices in the graph
+     N = graph.vcount()
+ 
++    # Neighbour lists are retrieved once (the order of the igraph neighbours is preserved)
++    neighbor_list = [graph.neighbors(v) for v in range(N)]
++
+     final_result = []
+ 
+     for i in range(no_sim):
+@@ -55,9 +58,10 @@
+         # Define times based on N
+         times = randint(1, round(N/2))
+ 
+-        # Initialize the vertex attributes
+-        graph.vs["status"] = "S"  # All vertices are susceptible initially
+-        graph.vs[randint(0, N)]["status"] = "I"  # A random vertex is infected initially
++        # Initialize the vertex states: all vertices are susceptible initially (0),
++        # and one random vertex is infected (1); recovered vertices are coded as 2
++        status = [0] * N
++        status[randint(0, N - 1)] = 1
+ 
+         # Initialize the number of susceptible, infected, and recovered vertices
+         S = [N - 1]
+@@ -66,32 +70,26 @@
+ 
+         # Run the simulation for times timesteps
+         for t in range(times):
+-            # Get the number of infected vertices
+-            num_infected = sum(1 for v in graph.vs if v["status"] == "I")
+-
+-            # Get the number of recovered vertices
+-            num_recovered = sum(1 for v in graph.vs if v["status"] == "R")
++            # Get the number of infected and recovered vertices
++            num_infected = status.count(1)
++            num_recovered = status.count(2)
+ 
+-            # Update the number of susceptible, infected, and recovered vertices
+             S.append(N - (num_infected + num_recovered))
+             I.append(num_infected)
+             R.append(num_recovered)
+ 
+             # For each infected vertex, try to infect its neighbors
+-            for v in graph.vs.select(status="I"):
+-                neighbors = v.neighbors()
+-                for neighbor in neighbors:
+-                    if neighbor["status"] == "S" and random() < beta:
+-                        neighbor["status"] = "I"
++            for v in [x for x in range(N) if status[x] == 1]:
++                for neighbor in neighbor_list[v]:
++                    if status[neighbor] == 0 and random() < beta:
++                        status[neighbor] = 1
+ 
+             # For each infected vertex, try to recover
+-            for v in graph.vs.select(status="I"):
++            for v in [x for x in range(N) if status[x] == 1]:
+                 if random() < gamma:
+-                    v["status"] = "R"
++                    status[v] = 2
+                     R[-1] += 1
+ 
+-            tmp_result = dict(Susceptible = S, Infected = I, Recovered = R)
+-
+-        final_result.append(tmp_result)
++        final_result.append(dict(Susceptible = S, Infected = I, Recovered = R))
+ 
+     return final_result
+diff -ruN pyorig/influential/visualize.py pyfix/influential/visualize.py
+--- pyorig/influential/visualize.py	2026-10-05 01:00:18.712188400 +0000
++++ pyfix/influential/visualize.py	2026-10-05 00:58:29.919894245 +0000
+@@ -6,10 +6,16 @@
+ import igraph
+ from random import seed
+ from plotnine import ggplot, aes, geoms, arrow, scale_color_cmap, scale_color_cmap_d, scale_color_manual, scale_fill_gradient, scale_size_identity, scale_x_continuous, scale_y_continuous, ggtitle, labs, guides, guide_legend, facet_wrap, scale_size_continuous, themes
+-from plotnine.utils import to_inches
++try:
++    from plotnine.utils import to_inches
++except ImportError:
++    def to_inches(value, units):
++        return value
++from plotnine import element_blank, element_text, element_rect, element_line
+ from .ranNorm import rangeNormalize
+ from .rank import rank_cal
+ from functools import reduce
++from statistics import mean
+ from copy import deepcopy
+ 
+ # =============================================================================
+@@ -349,9 +355,8 @@
+         ## Add legend specifications
+         legend_position = legend_position,
+         legend_direction = legend_direction,
+-        legend_title_align='center',
+-        panel_border = themes.element_blank()
+-        ) + labs(fill = legend_title)
++        panel_border = element_blank()
++        ) + labs(fill = legend_title, color = legend_title)
+     
+     ## Add title
+     if show_plot_title:
+@@ -364,25 +369,24 @@
+         elif title_position == "right":
+             title_position = 1
+         
+-        tmp_plot = tmp_plot +  ggtitle(plot_title) + themes.theme(plot_title = themes.element_text(hjust = title_position))
++        tmp_plot = tmp_plot +  ggtitle(plot_title) + themes.theme(plot_title = element_text(hjust = title_position))
+ 
+     if boxed_legend:
+         tmp_plot = tmp_plot + themes.theme(
+             legend_position=legend_position,
+             legend_direction=legend_direction,
+-            legend_title_align='center',
+-            legend_box_margin=5,
+-            legend_background=themes.element_rect(color='black', size=0.5),
++                legend_box_margin=5,
++            legend_background=element_rect(color='black', size=0.5),
+             legend_box=legend_direction
+             )
+         
+     
+     ## Add border lines
+     if show_bottom_border:
+-      tmp_plot = tmp_plot + themes.theme(axis_line_x = themes.element_line(color = 'black'))
++      tmp_plot = tmp_plot + themes.theme(axis_line_x = element_line(color = 'black'))
+ 
+     if show_left_border:
+-      tmp_plot = tmp_plot + themes.theme(axis_line_y = themes.element_line(color = 'black'))
++      tmp_plot = tmp_plot + themes.theme(axis_line_y = element_line(color = 'black'))
+ 
+     return tmp_plot
+ 
+@@ -781,7 +785,7 @@
+     temp_exir_plot += scale_fill_gradient(name = "Z-score", low = dot_color_low, high = dot_color_high)
+ 
+     # correct size identity inside of aes
+-    temp_exir_plot += scale_size_identity(guide = "legend")
++    temp_exir_plot += scale_size_identity(name = "Statistical\nsignificance", guide = "legend")
+ 
+     # add y axis title
+     temp_exir_plot += labs(y = y_axis_title)
+@@ -791,7 +795,6 @@
+                           scales = "free_x",
+                           nrow = nrow)
+     
+-    temp_exir_plot += scale_size_continuous(name = "Statistical\nsignificance", values = 'P_adj')
+ 
+     
+     # add theme elements
+@@ -801,7 +804,7 @@
+         temp_exir_plot +=  themes.theme(legend_position=legend_position,
+                                       legend_direction=legend_direction,
+                                       legend_box_margin=5,
+-                                      legend_background=themes.element_rect(color='black', size=0.5),
++                                      legend_background=element_rect(color='black', size=0.5),
+                                       legend_box=legend_direction)
+       
+     # add title
+@@ -833,13 +836,13 @@
+ 
+     # set title position
+     if show_plot_title:
+-        temp_exir_plot += themes.theme(plot_title = themes.element_text(size = title_size, hjust = title_position))
++        temp_exir_plot += themes.theme(plot_title = element_text(size = title_size, hjust = title_position))
+     
+     # Set the order of legends
+     temp_exir_plot += guides(color = guide_legend(order = 1), size = guide_legend(order = 2))
+ 
+     if show_y_axis_grid is False:
+-        temp_exir_plot += themes.theme(panel_grid_major_y = themes.element_blank())
++        temp_exir_plot += themes.theme(panel_grid_major_y = element_blank())
+     
+     
+     return temp_exir_plot
+diff -ruN pyorig/setup.py pyfix/setup.py
+--- pyorig/setup.py	2026-10-05 01:00:18.719589489 +0000
++++ pyfix/setup.py	2026-10-05 01:00:18.730226161 +0000
+@@ -1,6 +1,6 @@
+ from setuptools import setup, find_packages
+ 
+-VERSION = '0.0.22'
++VERSION = '0.0.23'
+ DESCRIPTION = 'Identification and Classification of the Most Influential Nodes'
+ LONG_DESCRIPTION = """
+ 
+@@ -30,7 +30,8 @@
+     license='GPL-3',
+     packages=find_packages(),
+     url='http://pypi.python.org/pypi/influential/',
+-    install_requires=["igraph", "pandas", "numpy", "statistics", "statsmodels", "scipy", "plotnine", "tqdm", "scikit-learn"],
++    install_requires=["igraph>=0.10", "pandas>=2.0,<3", "numpy>=1.24,<2.3", "statistics", "statsmodels", "scipy", "plotnine>=0.13", "tqdm", "scikit-learn"],
++    python_requires=">=3.9",
+     keywords='influential',
+     classifiers= [
+         "Development Status :: 5 - Production/Stable",

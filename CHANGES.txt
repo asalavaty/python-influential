@@ -4,11 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
-## [0.0.23] - 2023-xx-xx
+## [0.0.23] - 2023-10-06
 
 ### Modified
 
-- exir: The function exir is debugged.
+- exir: debugged, with the missing imports added and significant-feature selection corrected.
+- centrality: missing values are now filled and cast to float; fixed a loop variable in the SIRIR leave-one-out step.
+- sir: simulation rewritten for speed and an index error fixed.
+- visualize: compatible with plotnine 0.13 or later.
+- setup: dependency bounds and Python 3.9 or later.
+
 
 ## [0.0.22] - 2023-08-20
 

@@ -11,6 +11,8 @@ from scipy.stats import t, norm
 from .stats import fcor
 import igraph
 from .centrality import ivi
+from .ranNorm import rangeNormalize
+from .rank import rank_cal
 from statsmodels.stats.multitest import multipletests
 
 # =============================================================================
@@ -55,16 +57,16 @@ def diff_data_assembly(*dataframes):
         if dataframes[i].shape[1] == 2:
 
             # Add the differential value
-            Diff_data.insert(loc= Diff_data.shape[1], column= 'Diff_value' + str(i + 1), value=0)
+            Diff_data.insert(loc= Diff_data.shape[1], column= 'Diff_value' + str(i + 1), value=0.0)
             Diff_data.iloc[feature_names_index, Diff_data.shape[1] - 1] = dataframes[i].iloc[:,0]
 
             # Add the significance value
-            Diff_data.insert(loc = Diff_data.shape[1], column = 'Sig_value' + str(i + 1), value = 1)
+            Diff_data.insert(loc = Diff_data.shape[1], column = 'Sig_value' + str(i + 1), value = 1.0)
             Diff_data.iloc[feature_names_index, Diff_data.shape[1] - 1] = dataframes[i].iloc[:,1]
 
         elif dataframes[i].shape[1] == 1:
 
-            Diff_data.insert(loc= Diff_data.shape[1], column= 'Diff_value' + str(i + 1), value=0)
+            Diff_data.insert(loc= Diff_data.shape[1], column= 'Diff_value' + str(i + 1), value=0.0)
             Diff_data.iloc[feature_names_index, Diff_data.shape[1] - 1] = dataframes[i].iloc[:,0]
 
     return Diff_data
@@ -317,11 +319,7 @@ def exir_model(Diff_data, Diff_value, Sig_value,
     else:
         select_number = 100
 
-    if len([i for i, x in enumerate(list(rf_diff_exptl_pvalue['p_value'] < alpha)) if x] >= 10):
-        sig_rf_index = [i for i, x in enumerate(list(rf_diff_exptl_pvalue['p_value'] < alpha)) if x]
-    else:
-        sorted_indices = rf_diff_exptl_pvalue['pvalue'].argsort()
-        sig_rf_index = sorted_indices[sorted_indices <= 10]
+    sig_rf_index = [i for i, x in enumerate(list(rf_diff_exptl_pvalue['p_value'] < alpha)) if x]
 
     non_sig_rf_index = [i for i, x in enumerate(list(rf_diff_exptl_pvalue['p_value'] < alpha)) if not x]
     if len(sig_rf_index) >= select_number:

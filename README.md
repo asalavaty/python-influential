@@ -1,100 +1,172 @@
 # influential <a href='https://github.com/asalavaty/python-influential'><img src='https://raw.githubusercontent.com/asalavaty/python-influential/main/influential python package logo.png' align="right" height="221" /></a>
 
+### Network influence analysis, centrality assessment, and experimental feature prioritization in Python
+
 <!-- badges: start -->
 
-[![PyPI pyversions](https://img.shields.io/pypi/pyversions/influential)](https://pypi.python.org/pypi/influential)
-[![PyPI wheels](https://img.shields.io/pypi/wheel/influential.svg)](https://pypi.python.org/pypi/influential)
-[![](https://img.shields.io/badge/Integrated%20Value%20of%20Influence-IVI-blue.svg)](https://doi.org/10.1016/j.patter.2020.100052)
-[![](https://img.shields.io/badge/SIR--based%20Influence%20Ranking-SIRIR-green.svg)](https://doi.org/10.1016/j.patter.2020.100052)
-[![](https://img.shields.io/badge/Experimental%20data--based%20Integrative%20Ranking-ExIR-blue.svg)](https://www.biorxiv.org/content/10.1101/2022.10.03.510585v1.abstract)
+[![PyPI Version](https://img.shields.io/pypi/v/influential.svg)](https://pypi.org/project/influential/)
+[![PyPI pyversions](https://img.shields.io/pypi/pyversions/influential)](https://pypi.org/project/influential/)
+[![PyPI wheels](https://img.shields.io/pypi/wheel/influential.svg)](https://pypi.org/project/influential/)
+[![License](https://img.shields.io/badge/license-GPL--3-blue.svg)](https://github.com/asalavaty/python-influential)
+[![Integrated Value of Influence: IVI](https://img.shields.io/badge/Integrated%20Value%20of%20Influence-IVI-006400.svg?labelColor=f5f5f5)](https://doi.org/10.1016/j.patter.2020.100052)
+[![SIR-based Influence Ranking: SIRIR](https://img.shields.io/badge/SIR--based%20Influence%20Ranking-SIRIR-006400.svg?labelColor=f5f5f5)](https://doi.org/10.1016/j.patter.2020.100052)
+[![Experimental data-based Integrative Ranking: ExIR](https://img.shields.io/badge/Experimental%20data--based%20Integrative%20Ranking-ExIR-006400.svg?labelColor=f5f5f5)](https://doi.org/10.1016/j.isci.2026.116303)
+
 <!-- badges: end -->
 
 ## Overview
 
-The goal of `influential` is to help identification of the most
-`influential` nodes in a network as well as the classification and
-ranking of top candidate features. This package contains functions for
-the classification and ranking of features, reconstruction of networks
-from adjacency matrices and data frames, analysis of the topology of the
-network and calculation of centrality measures as well as a novel and
-powerful `influential` node ranking. The **Experimental data-based
-Integrative Ranking (ExIR)** is a sophisticated model for classification
-and ranking of the top candidate features based on only the experimental
-data. The first integrative method, namely the **Integrated Value of
-Influence (IVI)**, that captures all topological dimensions of the
-network for the identification of network most `influential` nodes is
-also provided as a function. Also, neighborhood connectivity, H-index,
-local H-index, and collective influence (CI), all of which required
-centrality measures for the calculation of **IVI**, are for the first
-time provided in a python package. Additionally, a function is provided for
-running **SIRIR** model, which is the combination of leave-one-out cross
-validation technique and the conventional SIR model, on a network to
-unsupervisedly rank the true influence of vertices.
+`influential` is a Python package for identifying influential nodes in
+networks and for classifying and prioritizing candidate features from
+experimental data. It brings together **network reconstruction,
+centrality assessment, influence ranking, association/dependence
+analysis, and experimental feature prioritization** in a single toolkit.
 
-Check out [**our paper**](https://doi.org/10.1016/j.patter.2020.100052)
-for a more complete description of the IVI formula and all of its
-underpinning methods and analyses.
+Two complementary workflows sit at the center of the package:
 
-Also, read our [**preprint**](https://www.biorxiv.org/content/10.1101/2022.10.03.510585v1.abstract) on the ExIR model and 
-its validations.
+- **Integrated Value of Influence (IVI)** integrates complementary
+  topological information to identify influential network nodes while
+  reducing the limitations of relying on any single centrality measure.
+- **Experimental data-based Integrative Ranking (ExIR)** combines
+  experimental evidence, network reconstruction, and influence ranking
+  to classify and prioritize candidate **drivers, biomarkers, and
+  mediators** directly from omics data without relying on external
+  annotations.
 
-## Author
+The package also provides the centrality measures required for IVI,
+including **neighborhood connectivity, H-index, local H-index, and
+collective influence (CI)**, as well as **SIRIR** for simulation-based
+influence ranking. Additional functions support the assessment of
+dependence and correlation between network centrality measures and the
+conditional probability of deviations from their corresponding means
+in opposite directions.
 
-The `influential` package was written by [Adrian
-Salavaty](https://asalavaty.com/)
+### At a glance
 
-## Advisors
+| Capability | What `influential` provides |
+|:---|:---|
+| **Network reconstruction** | Construction and analysis of networks from adjacency matrices and data frames |
+| **Centrality analysis** | Neighborhood connectivity, H-index, local H-index, collective influence (CI), and related network-topology measures |
+| **Network influence** | IVI and SIRIR for identifying and ranking influential network nodes |
+| **Experimental prioritization** | ExIR-based classification and ranking of candidate drivers, biomarkers, and mediators from experimental data |
+| **Centrality association** | Assessment of dependence and correlation between network centrality measures |
+| **Interactive analysis** | Browser-based Shiny interfaces for IVI and ExIR |
 
-Mirana Ramialison and Peter D. Currie
+## Quick links
 
-## How to Install
+| Resource | Link |
+|:---|:---|
+| 📦 **PyPI** | [pypi.org/project/influential](https://pypi.org/project/influential/) |
+| 💻 **GitHub** | [github.com/asalavaty/python-influential](https://github.com/asalavaty/python-influential) |
+| 🌐 **Interactive web portal** | [Influential Software Package](https://influential.erc.monash.edu/) |
+| 🐞 **Issues & feature requests** | [GitHub issue tracker](https://github.com/asalavaty/python-influential/issues) |
 
-You can install the official [PyPI](http://pypi.python.org/pypi/influential/) of the
-`influential` with the following code:
+## Installation
 
-``` python
-pip install influential
+`influential` requires **Python 3.9 or later**.
+
+### Install the latest PyPI release
+
+```bash
+python -m pip install influential
 ```
 
-Or the development version from GitHub:
+### Install the development version from GitHub
 
-``` python
-pip install git+https://github.com/asalavaty/python-influential.git#egg=influential
+```bash
+python -m pip install git+https://github.com/asalavaty/python-influential.git
 ```
 
-**Note**: If you are using Python 3 you may need to use `pip3` instead of `pip`, as follows.
+Then import the package in Python:
 
-``` python
-pip3 install influential
-pip3 install git+https://github.com/asalavaty/python-influential.git#egg=influential
+```python
+import influential
 ```
+
+## Core methods
+
+### Integrated Value of Influence (IVI)
+
+IVI integrates complementary **local, semi-local, and global**
+topological information to identify influential nodes within a network.
+The package provides the centrality measures that underpin IVI, including
+neighborhood connectivity, H-index, local H-index, and collective
+influence (CI).
+
+For the methodological details, see:
+
+[**Integrated Value of Influence: An Integrative Method for the
+Identification of the Most Influential Nodes within
+Networks**](https://doi.org/10.1016/j.patter.2020.100052)
+
+### Experimental data-based Integrative Ranking (ExIR)
+
+ExIR prioritizes candidate features directly from experimental omics
+data by integrating experimental evidence, network reconstruction, and
+influence ranking. Depending on the analysis, ExIR can identify
+**drivers, biomarkers, DE-mediators, and nonDE-mediators**.
+
+ExIR is now described in the peer-reviewed **iScience** publication:
+
+[**ExIR enables prioritizing driver and biomarker genes from omics data
+in a reference free manner**](https://doi.org/10.1016/j.isci.2026.116303)
+
+### SIR-based Influence Ranking (SIRIR)
+
+SIRIR combines a leave-one-out cross-validation strategy with the
+conventional SIR model to unsupervisedly rank the influence of network
+vertices according to their information-spreading potential.
 
 ## Shiny apps
 
-- [Influential Software Package web
-  portal](https://influential.erc.monash.edu/)
+The package's interactive applications are available through the
+[Influential Software Package web portal](https://influential.erc.monash.edu/).
 
-- [IVI Shiny App](https://influential.erc.monash.edu/IVI/): A shiny app
-  for the calculation of the Integrated Value of Influence (IVI) of
-  network nodes as well as IVI-based visualization of the network.
+### IVI Shiny app
 
-- [ExIR Shiny App](https://influential.erc.monash.edu/ExIR/): A shiny
-  app for running the Experimental-data-based Integrative Ranking (ExIR)
-  model as well as visualization of its results.
+The [IVI Shiny App](https://influential.erc.monash.edu/IVI/) supports
+calculation of IVI values and IVI-based network visualization.
 
+### ExIR Shiny app
+
+The [ExIR Shiny App](https://influential.erc.monash.edu/ExIR/) supports
+ExIR analysis and visualization of its results.
 
 ## How to cite `influential`
 
-To cite `influential`, please cite its associated paper:
+If you use `influential`, please cite the publication associated with the
+method(s) used in your analysis.
 
-- Integrated Value of Influence: An Integrative Method for the
-  Identification of the Most Influential Nodes within Networks. Adrian
-  Salavaty, Mirana Ramialison, Peter D Currie. *Patterns*. 2020.08.14
-  ([Read online](https://doi.org/10.1016/j.patter.2020.100052)).
+For the **Experimental data-based Integrative Ranking (ExIR)** model:
 
-## How to contribute
+- Salavaty A, Douek AM, Kaslin J, Ramialison M, Currie PD. ExIR enables
+  prioritizing driver and biomarker genes from omics data in a reference
+  free manner. *iScience*. 2026.06.19.
+  [Read online](https://doi.org/10.1016/j.isci.2026.116303).
 
-Please don’t hesitate to report any bugs/issues and request for
-enhancement or any other contributions. To submit a bug report or
-enhancement request, please use the [`python-influential` GitHub issues
-tracker](https://github.com/asalavaty/python-influential/issues).
+For the **Integrated Value of Influence (IVI)** and network influence
+analysis:
+
+- Salavaty A, Ramialison M, Currie PD. Integrated Value of Influence: An
+  Integrative Method for the Identification of the Most Influential
+  Nodes within Networks. *Patterns*. 2020.08.14.
+  [Read online](https://doi.org/10.1016/j.patter.2020.100052).
+
+## Author
+
+The `influential` package was developed by
+[Adrian Salavaty](https://asalavaty.com/).
+
+### Advisors
+
+- Mirana Ramialison
+- Peter D. Currie
+
+## Contributing and support
+
+Bug reports, feature requests, documentation suggestions, and other
+contributions are welcome.
+
+Please use the
+[`python-influential` GitHub issues tracker](https://github.com/asalavaty/python-influential/issues)
+to report problems or suggest enhancements.

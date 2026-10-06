@@ -550,7 +550,7 @@ def ivi_from_indices(DC, CR, LH_index, NC, BC, CI, scale = 'range', verbose = Fa
     }, index= None if len(DC) > 1 else [0])
 
     # Removing the nan and na values
-    input_indices.fillna(0)
+    input_indices = input_indices.fillna(0).astype(float)
 
     if verbose:
         print("1-100 normalization of centrality measures")
@@ -716,7 +716,7 @@ def ivi(graph, vertices = None, weights = None, directed = False, mode = "all", 
     }, index= None if len(node_names) > 1 else [0])
 
     # Remove na and nan from the DataFrame
-    input_indices.fillna(0)
+    input_indices = input_indices.fillna(0).astype(float)
 
     if verbose:
         print("1-100 normalization of centrality measures")
@@ -875,7 +875,7 @@ def spreading_score(graph, vertices = None, weights = None, directed = False, mo
     }, index= None if len(node_names) > 1 else [0])
 
     # Remove na and nan from the DataFrame
-    input_indices.fillna(0)
+    input_indices = input_indices.fillna(0).astype(float)
 
     if verbose:
         print("1-100 normalization of centrality measures")
@@ -989,7 +989,7 @@ def hubness_score(graph, vertices = None, directed = False, mode = "all", loops 
     }, index= None if len(node_names) > 1 else [0])
 
     # Remove na and nan from the DataFrame
-    input_indices.fillna(0)
+    input_indices = input_indices.fillna(0).astype(float)
 
     if verbose:
         print("1-100 normalization of centrality measures")
@@ -1117,7 +1117,7 @@ def sirir(graph, vertices = None, beta = 0.5, gamma = 0.1, no_sim = None,  model
         loocr_mean_spread = []
 
         for h in loocr_spread:
-            loocr_mean_spread.append(max(i['Recovered']))
+            loocr_mean_spread.append(max(h['Recovered']))
 
         loocr_mean_spread = mean(loocr_mean_spread)
 
