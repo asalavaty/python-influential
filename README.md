@@ -134,23 +134,36 @@ ExIR analysis and visualization of its results.
 
 ## How to cite `influential`
 
-If you use `influential`, please cite the publication associated with the
-method(s) used in your analysis.
+If you use `influential` in your research, please cite the protocol publication describing the package, its methodology, and its applications.
 
-For the **Experimental data-based Integrative Ranking (ExIR)** model:
+Depending on the functionality used in your analysis, additional method-specific citations are required:
 
-- Salavaty A, Douek AM, Kaslin J, Ramialison M, Currie PD. ExIR enables
-  prioritizing driver and biomarker genes from omics data in a reference
-  free manner. *iScience*. 2026.06.19.
-  [Read online](https://doi.org/10.1016/j.isci.2026.116303).
+- **If you use IVI:** Cite the original IVI publication and the `influential` protocol paper.
+- **If you use ExIR:** Cite the original ExIR publication and the `influential` protocol paper.
+- **If you use both IVI and ExIR:** Cite all three publications.
+- **If you use any other functionality of the package:** Cite the protocol paper.
 
-For the **Integrated Value of Influence (IVI)** and network influence
-analysis:
+### General protocol paper (please cite for any use of `influential`)
 
-- Salavaty A, Ramialison M, Currie PD. Integrated Value of Influence: An
-  Integrative Method for the Identification of the Most Influential
-  Nodes within Networks. *Patterns*. 2020.08.14.
-  [Read online](https://doi.org/10.1016/j.patter.2020.100052).
+Salavaty A, Dowe DL, Ramialison M, Currie PD. Protocol for network influence analysis and omics feature prioritization using the influential R and Python ecosystem. *STAR Protocols*. 2026;7(4):105005.
+
+[Read online](https://doi.org/10.1016/j.xpro.2026.105005)
+
+### Integrated Value of Influence (IVI)
+
+If you use IVI for network influence analysis, please additionally cite:
+
+Salavaty A, Ramialison M, Currie PD. Integrated Value of Influence: An Integrative Method for the Identification of the Most Influential Nodes within Networks. *Patterns*. 2020.
+
+[Read online](https://doi.org/10.1016/j.patter.2020.100052)
+
+### Experimental data-based Integrative Ranking (ExIR)
+
+If you use ExIR for experimental data-based feature prioritization, please additionally cite:
+
+Salavaty A, Douek AM, Kaslin J, Ramialison M, Currie PD. ExIR enables prioritizing driver and biomarker genes from omics data in a reference free manner. *iScience*. 2026.
+
+[Read online](https://doi.org/10.1016/j.isci.2026.116303)
 
 ## Author
 
